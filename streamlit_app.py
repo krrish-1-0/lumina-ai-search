@@ -29,85 +29,89 @@ OR_PRESETS = [
 ]
 APP_URL = os.getenv("APP_URL", "https://share.streamlit.io")  # OpenRouter referer header
 PAGE_TITLE = "Lumina"
-TEAL = "#20b8cd"
+TEAL = "#2563eb"
 
-st.set_page_config(page_title=PAGE_TITLE, page_icon="🔍", layout="centered")
+st.set_page_config(page_title=PAGE_TITLE, page_icon="✦", layout="centered")
 
 # ---------- STYLES (Lumina theme) ----------
 st.markdown(f"""
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-  html, body, [class*="css"] {{ font-family: 'Inter', system-ui, sans-serif; }}
-  .block-container {{ max-width: 820px; padding-top: 2rem; padding-bottom: 6rem; }}
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&display=swap');
+  html, body, [class*="css"] {{ font-family: 'Inter', system-ui, sans-serif; background: #f7f8fa; color: #141820; }}
+  .stApp {{ background: #f7f8fa; }}
+  .block-container {{ max-width: 720px; padding-top: 2rem; padding-bottom: 6rem; }}
   header[data-testid="stHeader"] {{ background: transparent; }}
   /* hero */
-  .hero {{ text-align: center; padding: 3.2rem 1rem 1.2rem; }}
+  .hero {{ text-align: center; padding: 3.4rem 1rem 1.2rem; }}
   .hero-logo {{
-    width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 14px;
-    background: linear-gradient(135deg, {TEAL}, #0e7c8a);
+    width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 12px;
+    background: #ffffff; border: 1px solid #e4e7ec;
     display: flex; align-items: center; justify-content: center;
-    font-size: 26px; color: white; box-shadow: 0 8px 24px rgba(32,184,205,.35);
+    font-size: 20px; color: {TEAL};
   }}
-  .hero h1 {{ font-size: 2.4rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; color: #111827; }}
-  .hero p {{ color: #6b7280; margin-top: .5rem; font-size: 1.02rem; }}
+  .hero h1 {{ font-family: 'Newsreader', Georgia, serif; font-size: 2.4rem; font-weight: 400; letter-spacing: -0.025em; margin: 0; color: #141820; }}
+  .hero p {{ color: #5f6878; margin-top: .5rem; font-size: .96rem; }}
   /* top bar */
   .topbar {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }}
-  .brand {{ display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }}
+  .brand {{ display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: .98rem; color: #141820; }}
   .brand-mark {{
-    width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, {TEAL}, #0e7c8a);
-    display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 18px;
+    width: 28px; height: 28px; border-radius: 8px; background: #ffffff; border: 1px solid #e4e7ec;
+    display: inline-flex; align-items: center; justify-content: center; color: {TEAL}; font-size: 14px;
   }}
   .model-badge {{
-    font-size: .78rem; color: #0e7c8a; background: rgba(32,184,205,.12);
-    border: 1px solid rgba(32,184,205,.35); padding: 4px 10px; border-radius: 999px; font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem; color: #5f6878; background: #ffffff;
+    border: 1px solid #e4e7ec; padding: 4px 10px; border-radius: 8px; font-weight: 500;
   }}
   /* suggestion pills */
-  .sugg-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.2rem auto 0; max-width: 640px; }}
+  .sugg-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 1.2rem auto 0; max-width: 640px; }}
   @media (max-width: 640px) {{ .sugg-grid {{ grid-template-columns: 1fr; }} }}
   div[data-testid="stButton"] > button {{
-    border-radius: 12px; border: 1px solid #e5e7eb; background: #fff;
-    padding: .7rem .9rem; text-align: left; font-size: .92rem; line-height: 1.35;
-    color: #111827; box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: all .15s ease;
+    border-radius: 10px; border: 1px solid #e4e7ec; background: #ffffff;
+    padding: .7rem .9rem; text-align: left; font-size: .88rem; line-height: 1.4;
+    color: #141820; box-shadow: none; transition: all .14s ease;
   }}
   div[data-testid="stButton"] > button:hover {{
-    border-color: {TEAL}; box-shadow: 0 4px 14px rgba(32,184,205,.18); color: #0b5560;
+    border-color: rgba(37,99,235,.32); background: #f0f2f5; color: #141820;
   }}
   /* Q + answer cards */
-  .q-title {{ font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em; margin: 1.6rem 0 .8rem; color: #111827; }}
+  .q-title {{ font-family: 'Newsreader', Georgia, serif; font-size: 1.65rem; font-weight: 500; letter-spacing: -0.02em; margin: 1.8rem 0 .8rem; color: #141820; }}
   .answer-card {{
-    background: #fff; border: 1px solid #ececee; border-radius: 16px;
-    padding: 1.15rem 1.25rem; box-shadow: 0 2px 12px rgba(0,0,0,.04); line-height: 1.65; color: #111827;
+    background: transparent; border: none; border-radius: 0;
+    padding: 0.4rem 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.06rem; line-height: 1.72; color: #141820;
   }}
-  .answer-card p, .answer-card li {{ color: #111827; }}
-  .answer-card a {{ color: #0e7c8a; }}
-  /* bordered containers (native markdown answers) look like cards */
+  .answer-card p, .answer-card li {{ color: #141820; }}
+  .answer-card a {{ color: {TEAL}; }}
+  /* bordered containers (native markdown answers) look calm and editorial */
   div[data-testid="stVerticalBlockBorderWrapper"] {{
-    border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.04); background: #fff; border: 1px solid #ececee;
+    border-radius: 12px; box-shadow: none; background: #ffffff; border: 1px solid #e4e7ec;
   }}
   div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stMarkdownContainer"] p,
   div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stMarkdownContainer"] li {{
-    color: #111827;
+    font-family: 'Newsreader', Georgia, serif; font-size: 1.04rem; line-height: 1.7; color: #141820;
   }}
   .src-card {{
-    background: #fff; border: 1px solid #e8e8ea; border-radius: 12px; padding: .65rem .7rem;
-    height: 100%; transition: all .15s ease; color: #111827;
+    background: #ffffff; border: 1px solid #e4e7ec; border-radius: 10px; padding: .65rem .7rem;
+    height: 100%; transition: all .14s ease; color: #141820;
   }}
-  .src-card:hover {{ border-color: {TEAL}; box-shadow: 0 4px 14px rgba(32,184,205,.16); }}
-  .src-card a {{ text-decoration: none; color: #111827; font-size: .85rem; font-weight: 600; line-height: 1.35; }}
-  .src-domain {{ font-size: .75rem; color: #6b7280; margin-top: 4px; display: flex; align-items: center; gap: 6px; }}
+  .src-card:hover {{ border-color: rgba(37,99,235,.32); background: #f0f2f5; }}
+  .src-card a {{ text-decoration: none; color: #141820; font-size: .82rem; font-weight: 500; line-height: 1.38; }}
+  .src-domain {{ font-size: .72rem; color: #5f6878; margin-top: 4px; display: flex; align-items: center; gap: 6px; }}
   .src-num {{
-    font-size: .7rem; font-weight: 700; color: #0e7c8a; background: rgba(32,184,205,.14);
-    border-radius: 6px; padding: 1px 6px; margin-right: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .64rem; font-weight: 500; color: #5f6878; background: #eff1f5;
+    border: 1px solid #e4e7ec; border-radius: 999px; padding: 1px 6px; margin-right: 4px;
   }}
   .step-pill {{
-    display: inline-block; font-size: .75rem; font-weight: 600; color: #374151;
-    background: #f3f4f6; border: 1px solid #e5e7eb; padding: 3px 10px; border-radius: 999px; margin: 2px 4px 2px 0;
+    font-family: 'JetBrains Mono', monospace;
+    display: inline-block; font-size: .69rem; font-weight: 400; color: #5f6878;
+    background: #eff1f5; border: 1px solid #e4e7ec; padding: 3px 9px; border-radius: 6px; margin: 2px 4px 2px 0;
   }}
   /* chat input */
-  div[data-testid="stChatInput"] {{ max-width: 820px; margin: 0 auto; }}
-  div[data-testid="stChatInput"] textarea {{ border-radius: 16px !important; border: 1.5px solid #e2e2e5 !important; }}
-  div[data-testid="stChatInput"] textarea:focus {{ border-color: {TEAL} !important; box-shadow: 0 0 0 4px rgba(32,184,205,.15) !important; }}
-  .footer {{ text-align: center; color: #9ca3af; font-size: .78rem; margin-top: 2rem; }}
+  div[data-testid="stChatInput"] {{ max-width: 720px; margin: 0 auto; }}
+  div[data-testid="stChatInput"] textarea {{ border-radius: 14px !important; border: 1px solid #d2d7e0 !important; background: #ffffff !important; }}
+  div[data-testid="stChatInput"] textarea:focus {{ border-color: {TEAL} !important; box-shadow: 0 0 0 3px rgba(37,99,235,.1) !important; }}
+  .footer {{ text-align: center; color: #8c95a4; font-size: .74rem; margin-top: 2rem; }}
   /* hide default chat avatars spacing */
   div[data-testid="stChatMessage"] {{ background: transparent; border: none; padding: .4rem 0; }}
 </style>
