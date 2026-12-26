@@ -31,7 +31,11 @@ import {
 } from './components/Icons.jsx'
 import { CITE_PREFIX, MODEL_META, getModelLabel, injectCitations } from './lib/citations.js'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const API =
+  import.meta.env.VITE_API_URL ||
+  (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:8000'
+    : '')
 const OR_DEFAULT = 'openai/gpt-4o-mini'
 export const DOLPHIN_MODEL = 'cognitivecomputations/dolphin-mistral-24b-venice-edition'
 const OR_PRESETS = [
