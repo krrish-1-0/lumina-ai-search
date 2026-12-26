@@ -1719,3 +1719,9 @@ textarea:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Pro editorial prose rhythm */
+.answer-body, .prose, .markdown-body { line-height: 1.68; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
