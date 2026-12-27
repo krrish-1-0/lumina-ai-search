@@ -175,7 +175,10 @@ export default function App() {
   const [provider, setProvider] = useState(() => localStorage.getItem('px_provider') || 'openrouter')
   const [apiKey, setApiKey] = useState(() => localStorage.getItem('px_key') || '')
   const [model, setModel] = useState(() => localStorage.getItem('px_model') || OR_DEFAULT)
-  const [depth, setDepth] = useState(3)
+  const [depth, setDepth] = useState(() => {
+    const saved = Number(localStorage.getItem('px_depth'))
+    return Number.isFinite(saved) && saved >= 1 && saved <= 5 ? saved : 3
+  })
   const [openMenu, setOpenMenu] = useState(null) // 'model' | 'settings' | 'history' | null
   const [showKey, setShowKey] = useState(false)
   const [showCustomModel, setShowCustomModel] = useState(() => {
@@ -202,6 +205,10 @@ export default function App() {
   const topActionsRef = useRef(null)
   const composerRef = useRef(null)
   const fileInputRef = useRef(null)
+
+  useEffect(() => {
+    localStorage.setItem('px_depth', String(depth))
+  }, [depth])
 
   useEffect(() => {
     localStorage.setItem('px_theme', theme)
