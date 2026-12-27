@@ -1,4 +1,4 @@
-/* ---------- design tokens: calm neutral research engine ---------- */
+﻿/* ---------- design tokens: calm neutral research engine ---------- */
 .theme-light,
 :root[data-theme='light'] {
   --bg: #f7f8fa;
@@ -1736,5 +1736,7 @@ p, li { text-wrap: pretty; }
 sup, time, [data-cite-index] { font-variant-numeric: tabular-nums; }
 button, a, [role="button"] { touch-action: manipulation; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }
 .overflow-auto, .overflow-y-auto { overscroll-behavior: contain; }
-@media (pointer: coarse) { button, a[role="button"] { min-height: 38px; } }
+@media (pointer: coarse) { .icon-btn, .new-btn, .model-trigger, .send-btn, .subtle-btn, .sugg-card, .rel-row { min-height: 40px; } .mini-icon-btn, .key-toggle, .text-btn, .depth-btn { min-height: 30px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+.turn-user { scroll-margin-top: 72px; }
