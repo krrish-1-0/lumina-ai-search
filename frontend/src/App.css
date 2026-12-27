@@ -1725,3 +1725,16 @@ textarea:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* === Lumina UI/UX Polish Layer (Non-Breaking) === */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; caret-color: var(--accent, #4f8cff); }
+body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+sup, time, [data-cite-index] { font-variant-numeric: tabular-nums; }
+button, a, [role="button"] { touch-action: manipulation; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }
+.overflow-auto, .overflow-y-auto { overscroll-behavior: contain; }
+@media (pointer: coarse) { button, a[role="button"] { min-height: 38px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
