@@ -1740,3 +1740,68 @@ button, a, [role="button"] { touch-action: manipulation; transition: background-
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
 .turn-user { scroll-margin-top: 72px; }
+
+
+/* ==========================================================================
+   Lumina v2 — Next-Level Research Focus Modes & Export Toolbar
+   ========================================================================== */
+.mode-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 2px 8px;
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  background: transparent;
+  color: var(--ink-muted, #8a93a6);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.mode-pill:hover {
+  color: var(--ink, #eef0f4);
+  border-color: var(--border-strong, rgba(255, 255, 255, 0.2));
+}
+
+.mode-pill.is-active {
+  background: rgba(79, 140, 255, 0.14);
+  border-color: rgba(79, 140, 255, 0.45);
+  color: #4f8cff;
+}
+
+.answer-meta-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.meta-badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(79, 140, 255, 0.1);
+  color: #4f8cff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.answer-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
