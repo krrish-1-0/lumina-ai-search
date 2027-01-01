@@ -509,8 +509,7 @@ export default function App() {
     if (msg.sources?.length) {
       lines.push('## Cited Sources', ...msg.sources.map((s) => s.n + '. [' + s.title + '](' + s.url + ') — *' + s.domain + '*'), '')
     }
-    const blob = new Blob([lines.join('
-')], { type: 'text/markdown;charset=utf-8' })
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
@@ -691,12 +690,23 @@ export default function App() {
       />
 
       <header className="topbar">
-        <button type="button" className="brand" onClick={startNewThread} title="New search">
-          <span className="brand-mark">
-            <BrandMark size={16} />
-          </span>
-          <span className="brand-word">lumina</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <button type="button" className="brand" onClick={startNewThread} title="New search">
+            <span className="brand-mark">
+              <BrandMark size={16} />
+            </span>
+            <span className="brand-word">lumina</span>
+          </button>
+          <a
+            href="https://my-website-profiles.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+            className="lumina-hub-link"
+            title="Return to Studio Hub"
+          >
+            &larr; Hub
+          </a>
+        </div>
 
         <div className="top-actions" ref={topActionsRef}>
           <div className="menu-anchor">
