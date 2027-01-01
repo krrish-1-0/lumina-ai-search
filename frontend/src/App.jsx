@@ -691,12 +691,23 @@ export default function App() {
       />
 
       <header className="topbar">
-        <button type="button" className="brand" onClick={startNewThread} title="New search">
-          <span className="brand-mark">
-            <BrandMark size={16} />
-          </span>
-          <span className="brand-word">lumina</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <button type="button" className="brand" onClick={startNewThread} title="New search">
+            <span className="brand-mark">
+              <BrandMark size={16} />
+            </span>
+            <span className="brand-word">lumina</span>
+          </button>
+          <a
+            href="https://my-website-profiles.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+            className="lumina-hub-link"
+            title="Return to Studio Hub"
+          >
+            &larr; Hub
+          </a>
+        </div>
 
         <div className="top-actions" ref={topActionsRef}>
           <div className="menu-anchor">
