@@ -1850,3 +1850,87 @@ button, a, [role="button"], .source-chip {
 .lumina-hub-link{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;border:1px solid var(--border,rgba(128,128,128,.22));font-size:11.5px;font-weight:500;color:var(--muted,inherit);opacity:.78;text-decoration:none;transition:opacity 140ms ease}
 .lumina-hub-link:hover{opacity:1}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* === Lumina 2027 Studio Redesign — Deep Research Cyan-Teal & Citation Amber (MASTER.md) === */
+.theme-light,
+:root[data-theme='light'] {
+  --bg: #f8fafb;
+  --bg-translucent: rgba(248, 250, 251, 0.9);
+  --surface: #ffffff;
+  --surface-hover: #eff6f8;
+  --surface-subtle: #f1f5f7;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #475569;
+  --faint: #526071;
+  --border: #dce6ec;
+  --border-strong: #c2d4de;
+  --accent: #0e7490;
+  --accent-hover: #155e75;
+  --accent-soft: rgba(14, 116, 144, 0.1);
+  --accent-border: rgba(14, 116, 144, 0.32);
+  --cite-amber: #b45309;
+  --code-bg: #f1f5f9;
+}
+
+.theme-dark,
+:root[data-theme='dark'] {
+  --bg: #0b0f14;
+  --bg-translucent: rgba(11, 15, 20, 0.9);
+  --surface: #121820;
+  --surface-hover: #19222d;
+  --surface-subtle: #151c25;
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --faint: #8494a7;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-border: rgba(34, 211, 238, 0.36);
+  --cite-amber: #f59e0b;
+  --code-bg: #0e141b;
+}
+
+body {
+  font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.mono, code, pre {
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: top 150ms ease;
+}
+:root[data-theme='dark'] .skip-link { color: #0b0f14; }
+.skip-link:focus { top: 0.75rem; }
+
+button, a, input, select, textarea, .message-block {
+  scroll-margin-top: 76px;
+}
+
+.cite-pill {
+  border-color: color-mix(in srgb, var(--cite-amber) 45%, transparent) !important;
+  color: var(--cite-amber) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

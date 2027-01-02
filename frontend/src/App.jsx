@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import {
   ArrowRightIcon,
@@ -165,12 +165,19 @@ function AnswerMarkdown({ content, sources, msgIndex, onHoverCite }) {
           }
           return <span className="cite-pill is-orphan">{num}</span>
         }
+                const safeHref = /^https?:\/\//i.test(href) || href.startsWith('#') ? href : '#'
         return (
-          <a href={href} target="_blank" rel="noreferrer" {...props}>
+          <a href={safeHref} target="_blank" rel="noopener noreferrer" {...props}>
             {children}
           </a>
         )
       },
+      // OWASP AI Security: block arbitrary remote Markdown image beacons/exfiltration
+      img: ({ alt = '' }) => (
+        <span className="mono" style={{ fontSize: '0.8em', color: 'var(--muted)' }}>
+          [Image blocked for privacy{alt ? ': ' + alt : ''}]
+        </span>
+      ),
     }),
     [sourceMap, msgIndex, onHoverCite]
   )
@@ -1117,7 +1124,7 @@ export default function App() {
             </div>
           </section>
         ) : (
-          <main className="thread">
+          <main id="lumina-main" className="thread">
             {messages.map((m, i) =>
               m.role === 'user' ? (
                 <div key={i} className={`turn-user fade-up${i > 0 ? ' has-divider' : ''}`}>
